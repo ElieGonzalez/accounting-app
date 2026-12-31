@@ -1,0 +1,174 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-heading);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Vintage Accounting Light Theme */
+  --background: #fdfbf7; /* Warm cream / old paper */
+  --foreground: #2d2a24; /* Very dark brown text */
+  
+  --card: #ffffff; /* Pure white card for contrast against cream */
+  --card-foreground: #2d2a24;
+  
+  --popover: #ffffff;
+  --popover-foreground: #2d2a24;
+  
+  --primary: #8c7355; /* Rich brown / leather */
+  --primary-foreground: #ffffff;
+  
+  --secondary: #e6e2d8; /* Light warm gray/brown */
+  --secondary-foreground: #4a443a;
+  
+  --muted: #f2efea;
+  --muted-foreground: #8a8070; /* Sepia text */
+  
+  --accent: #7a9a7e; /* Sage green */
+  --accent-foreground: #ffffff;
+  
+  --destructive: #c27a6a; /* Soft terracotta red */
+  --destructive-foreground: #ffffff;
+  
+  --border: rgba(140, 115, 85, 0.2); /* Faint brown borders */
+  --input: rgba(140, 115, 85, 0.2);
+  
+  --ring: #8c7355;
+  
+  --sidebar: #fdfbf7;
+  --sidebar-foreground: #2d2a24;
+  --sidebar-primary: #8c7355;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e6e2d8;
+  --sidebar-accent-foreground: #2d2a24;
+  --sidebar-border: rgba(140, 115, 85, 0.2);
+  --sidebar-ring: #8c7355;
+  --radius: 0.625rem;
+}
+
+.dark {
+  /* Vintage Accounting Dark Theme */
+  --background: #1a1814; /* Warm very dark brown */
+  --foreground: #e6e2d8; /* Warm off-white */
+  
+  --card: #221f1a; /* Elevated brown */
+  --card-foreground: #e6e2d8;
+  
+  --popover: #221f1a;
+  --popover-foreground: #e6e2d8;
+  
+  --primary: #a8997a; /* Antique gold / brass */
+  --primary-foreground: #1a1814;
+  
+  --secondary: #3d3830;
+  --secondary-foreground: #d4cfc5;
+  
+  --muted: #2d2a24;
+  --muted-foreground: #8a8070; /* Sepia text */
+  
+  --accent: #7a9a7e; /* Sage green */
+  --accent-foreground: #1a1814;
+  
+  --destructive: #c27a6a; /* Soft terracotta red */
+  --destructive-foreground: #1a1814;
+  
+  --border: rgba(168, 153, 122, 0.15); /* Faint gold borders */
+  --input: rgba(168, 153, 122, 0.15);
+  
+  --ring: #a8997a;
+  
+  --sidebar: #1a1814;
+  --sidebar-foreground: #e6e2d8;
+  --sidebar-primary: #a8997a;
+  --sidebar-primary-foreground: #1a1814;
+  --sidebar-accent: #2d2a24;
+  --sidebar-accent-foreground: #e6e2d8;
+  --sidebar-border: rgba(168, 153, 122, 0.15);
+  --sidebar-ring: #a8997a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+@layer utilities {
+  .bg-paper-texture {
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm20 20h20v20H20V20zM0 20h20v20H0V20z' fill='%23a8997a' fill-opacity='0.02' fill-rule='evenodd'/%3E%3C/svg%3E");
+  }
+  
+  .bg-ledger-texture {
+    background-image: 
+      linear-gradient(rgba(122, 154, 126, 0.05) 1px, transparent 1px), /* horizontal lines */
+      linear-gradient(90deg, rgba(194, 122, 106, 0.05) 1px, transparent 1px); /* vertical red margin */
+    background-size: 100% 24px, 40px 100%;
+    background-position: 0 0, 40px 0;
+  }
+
+  .border-ledger {
+    border: 2px solid var(--border);
+    border-style: double;
+  }
+  
+  .stamp-effect {
+    border: 2px solid currentColor;
+    border-radius: 4px;
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    opacity: 0.8;
+  }
+}
